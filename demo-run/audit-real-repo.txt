@@ -1,5 +1,6 @@
 Audited: https://github.com/eruditewbt/eruditewbt.github.io.git
   before fixes: 3 Level A rule(s) failing (dead-fragment-link, label, label-content-name-mismatch)
-  after round 1: 0 Level A rule(s) failing 
+  round 1 fixed: dead-fragment-link, label, label-content-name-mismatch
+  round 1: 0 Level A rule(s) failing 
 PASSED: all automated Level A checks pass after 1 round(s).
-Repaired copy saved to: runs/2026-12-06T11-56-18-413Z/fixed.html
+Repaired copy saved to: runs/2026-12-06T13-13-29-280Z/fixed.html

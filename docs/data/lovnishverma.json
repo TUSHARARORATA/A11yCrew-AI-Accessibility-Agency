@@ -1,0 +1,36 @@
+{
+  "target": "https://github.com/lovnishverma/lovnishverma.github.io.git",
+  "kind": "repo",
+  "startedAt": "2026-12-06T13:14:01.553Z",
+  "durationMs": 50238,
+  "engines": [
+    "axe-core",
+    "HTML_CodeSniffer"
+  ],
+  "passed": true,
+  "rounds": 1,
+  "summary": {
+    "failingBefore": 3,
+    "failingAfter": 0
+  },
+  "timeline": [
+    {
+      "step": "Before fixes",
+      "failing": [
+        "frame-title",
+        "label",
+        "link-name"
+      ]
+    },
+    {
+      "step": "Round 1",
+      "fixed": [
+        "frame-title",
+        "label",
+        "link-name"
+      ],
+      "fixesApplied": 8,
+      "failing": []
+    }
+  ]
+}

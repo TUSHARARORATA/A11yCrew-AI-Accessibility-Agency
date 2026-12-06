@@ -1,5 +1,6 @@
 Audited: demo-app/index.html
   before fixes: 5 Level A rule(s) failing (button-name, html-has-lang, image-alt, label, link-name)
-  after round 1: 0 Level A rule(s) failing 
+  round 1 fixed: button-name, html-has-lang, image-alt, label, link-name
+  round 1: 0 Level A rule(s) failing 
 PASSED: all automated Level A checks pass after 1 round(s).
-Repaired copy saved to: runs/2026-12-06T11-56-04-023Z/fixed.html
+Repaired copy saved to: runs/2026-12-06T13-13-24-399Z/fixed.html

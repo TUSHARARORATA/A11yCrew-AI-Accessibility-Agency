@@ -20,11 +20,14 @@ function fixInPage(ruleId, selector) {
   const titleCase = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   switch (ruleId) {
+    // Each fix skips an element that is already fixed: both engines can report the same element.
     case "html-has-lang":
+      if ((el.getAttribute("lang") || "").trim()) return false;
       el.setAttribute("lang", "en");
       return true;
 
     case "image-alt": {
+      if (el.hasAttribute("alt")) return false;
       const src = el.getAttribute("src") || "";
       // An inline picture (data: address) has no file name to describe it. An empty alt is the
       // standard way to say "this image is decoration", so a screen reader skips it.
@@ -40,6 +43,7 @@ function fixInPage(ruleId, selector) {
 
     // A field's own hint (placeholder) is the best name we have; otherwise its name or id.
     case "label": {
+      if ((el.getAttribute("aria-label") || "").trim()) return false;
       const raw = el.getAttribute("placeholder") || el.getAttribute("name") || el.getAttribute("id");
       const name = (raw || "").replace(/[-_]+/g, " ").trim();
       if (!name) return false;
@@ -231,7 +235,7 @@ export async function applyBrowserFixes({ htmlPath, results, outPath }) {
     writeFileSync(outPath, html);
 
     const unfixed = [...new Set(todo.map((t) => t.ruleId))].filter((id) => !fixedRules.has(id));
-    return { applied, unfixed };
+    return { applied, fixedRules: [...fixedRules], unfixed };
   } finally {
     await browser.close();
   }

@@ -1,0 +1,40 @@
+{
+  "target": "demo-app/index.html",
+  "kind": "demo",
+  "startedAt": "2026-12-06T13:13:24.399Z",
+  "durationMs": 4696,
+  "engines": [
+    "axe-core",
+    "HTML_CodeSniffer"
+  ],
+  "passed": true,
+  "rounds": 1,
+  "summary": {
+    "failingBefore": 5,
+    "failingAfter": 0
+  },
+  "timeline": [
+    {
+      "step": "Before fixes",
+      "failing": [
+        "button-name",
+        "html-has-lang",
+        "image-alt",
+        "label",
+        "link-name"
+      ]
+    },
+    {
+      "step": "Round 1",
+      "fixed": [
+        "button-name",
+        "html-has-lang",
+        "image-alt",
+        "label",
+        "link-name"
+      ],
+      "fixesApplied": 5,
+      "failing": []
+    }
+  ]
+}

@@ -64,6 +64,15 @@ test("the repaired page keeps its visible text and says what each element is for
   assert.match(fixed, /aria-label="Menu, Open navigation"/);
 });
 
+test("each broken element is repaired once, even when both engines report it", async () => {
+  const { runCombinedAudit } = await import("../src/combined-audit.mjs");
+  const { input, output } = setup();
+  const both = await runCombinedAudit(input);
+  const out = await applyBrowserFixes({ htmlPath: input, results: both, outPath: output });
+  // Six broken elements: page language, logo, email field, empty button, empty link, menu label.
+  assert.equal(out.applied, 6);
+});
+
 test("a rule the fixer does not know is reported as unfixed, not silently skipped", async () => {
   const { input, output } = setup();
   const fake = {

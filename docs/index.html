@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A11yCrew: live fix-progress dashboard</title>
+<meta name="description" content="A11yCrew audits a public repo, fixes a copy, re-tests with a second engine, and loops until automated WCAG Level A checks pass. See every real run, round by round.">
+<style>
+  :root { --bg:#0b1220; --card:#111a2e; --line:#26324d; --text:#e8eefc; --muted:#a9b6d3; --green:#4ade80; --red:#fca5a5; --blue:#7dd3fc; --amber:#fde68a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color:var(--blue); }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--amber); outline-offset:3px; }
+  .skip { position:absolute; left:-999px; top:8px; background:var(--amber); color:#000; padding:8px 14px; border-radius:8px; }
+  .skip:focus { left:8px; }
+  header, main, footer { max-width:1160px; margin:0 auto; padding:0 24px; }
+  header { padding-top:48px; padding-bottom:16px; }
+  h1 { font-size:clamp(34px, 5vw, 56px); margin:0 0 6px; }
+  .tag { color:var(--blue); font-size:22px; margin:0 0 14px; }
+  .pitch { color:var(--muted); max-width:780px; margin:0 0 22px; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin:0; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:10px 18px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--text); text-decoration:none; font-weight:600; }
+  .links a.primary { background:#166534; border-color:#166534; }
+  h2 { font-size:28px; margin:44px 0 16px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin:0; padding:0; list-style:none; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .stat strong { display:block; font-size:34px; }
+  .stat span { color:var(--muted); }
+  .runs { display:grid; gap:18px; }
+  .run { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .run h3 { margin:0 0 4px; font-size:21px; word-break:break-word; }
+  .meta { color:var(--muted); margin:0 0 14px; font-size:15px; }
+  .badge { display:inline-block; padding:3px 12px; border-radius:999px; font-weight:700; font-size:14px; }
+  .badge.pass { background:#14532d; color:#dcfce7; }
+  .badge.fail { background:#7f1d1d; color:#fee2e2; }
+  ol.timeline { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
+  ol.timeline > li { border:1px solid var(--line); border-radius:12px; padding:14px; background:#0d1527; }
+  .step { font-weight:700; margin:0 0 6px; }
+  .count-bad { color:var(--red); font-weight:700; }
+  .count-good { color:var(--green); font-weight:700; }
+  ul.rules { margin:6px 0 0; padding-left:20px; color:var(--muted); font-size:15px; }
+  .fixed { color:var(--green); }
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .compare figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; }
+  .compare iframe { width:100%; height:330px; border:0; border-radius:8px; background:#fff; }
+  figcaption { color:var(--muted); font-size:15px; margin-top:8px; }
+  .how { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin:0; padding:0; list-style:none; counter-reset:step; }
+  .how li { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .how b { display:block; font-size:19px; margin-bottom:6px; color:var(--blue); }
+  video { width:100%; max-width:960px; border-radius:14px; border:1px solid var(--line); background:#000; }
+  .limits li { margin-bottom:8px; color:var(--muted); }
+  footer { color:var(--muted); padding-top:30px; padding-bottom:50px; font-size:15px; }
+  @media (max-width:760px) { .compare { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the dashboard</a>
+<header>
+  <h1>A11yCrew</h1>
+  <p class="tag">AI Accessibility Agency: live fix-progress dashboard</p>
+  <p class="pitch">A11yCrew audits a public repo, fixes a copy, re-tests with a second engine, and loops until automated WCAG Level A checks pass. Every card below is a real run, saved by the tool itself.</p>
+  <ul class="links">
+    <li><a class="primary" href="https://github.com/TUSHARARORATA/A11yCrew-AI-Accessibility-Agency">Code on GitHub</a></li>
+    <li><a href="#video">Watch the demo</a></li>
+    <li><a href="A11yCrew-Pitch.pptx">Pitch deck (PowerPoint)</a></li>
+    <li><a href="#how">How it works</a></li>
+  </ul>
+</header>
+
+<main id="main">
+  <h2>Results at a glance</h2>
+  <ul class="stats" id="stats" aria-live="polite"></ul>
+
+  <h2>Every run, round by round</h2>
+  <div class="runs" id="runs"></div>
+
+  <h2>The demo page, before and after</h2>
+  <div class="compare">
+    <figure>
+      <iframe src="data/demo-before.html" title="Demo page before repair: five Level A problems"></iframe>
+      <figcaption>Before: no page language, an image with no alt text, a field with no label, a button with no name, a link with no text.</figcaption>
+    </figure>
+    <figure>
+      <iframe src="data/demo-after.html" title="Demo page after repair: zero Level A problems"></iframe>
+      <figcaption>After round 1: both engines report zero Level A failures. It looks the same, but a screen reader can now use it.</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="how">How it works</h2>
+  <ol class="how">
+    <li><b>1. Audit</b>Opens the page in a real Chrome browser and runs two engines written by different teams: axe-core and HTML_CodeSniffer.</li>
+    <li><b>2. Fix a copy</b>Repairs only the elements the engines point at, on a scratch copy. The original repo is never changed.</li>
+    <li><b>3. Re-test</b>Both engines check the repaired copy again.</li>
+    <li><b>4. Loop</b>Repeats until no automated Level A check fails, or says "not passed" at the round limit.</li>
+  </ol>
+
+  <h2 id="video">Demo video</h2>
+  <video controls preload="metadata" poster="img/video-poster.jpg">
+    <source src="demo/a11ycrew-demo.mp4" type="video/mp4">
+    <track kind="captions" src="demo/a11ycrew-demo.vtt" srclang="en" label="English" default>
+    Your browser cannot play this video. <a href="demo/a11ycrew-demo.mp4">Download the demo video</a>.
+  </video>
+
+  <h2>Honest limits</h2>
+  <ul class="limits">
+    <li>Passing means all automated WCAG Level A checks pass. Automated checks cannot prove a page is fully accessible; some checks need a person.</li>
+    <li>The repair step is rule-based. Text it adds, such as alt text and labels, comes from file and field names, so a person should review it.</li>
+    <li>Level AA problems are reported but do not stop the loop.</li>
+  </ul>
+</main>
+
+<footer>
+  Built test-first with Node.js, Puppeteer, axe-core and HTML_CodeSniffer. MIT licence. Real repos are audited on a copy and linked, never republished.
+</footer>
+
+<script src="data/runs.js"></script>
+<script>
+  // Plain names for each rule, so a non-expert can read the dashboard.
+  const NAMES = {
+    "html-has-lang": "Page has no language",
+    "image-alt": "Image has no alt text",
+    "label": "Form field has no label",
+    "button-name": "Button has no name",
+    "link-name": "Link has no text",
+    "frame-title": "Embedded frame has no title",
+    "document-title": "Page has no title",
+    "label-content-name-mismatch": "Label does not contain the visible word",
+    "dead-fragment-link": "Link points to a missing target",
+    "deprecated-align": "Old align attribute",
+    "duplicate-id": "Two elements share one id",
+    "form-submit-button": "Form has no submit button",
+  };
+  const plain = (id) => NAMES[id] || id;
+  const el = (tag, attrs = {}, text) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const ruleList = (ids, cls) => {
+    const ul = el("ul", { class: "rules" });
+    for (const id of ids) ul.append(el("li", cls ? { class: cls } : {}, plain(id)));
+    return ul;
+  };
+
+  const runs = Object.values(window.A11YCREW_RUNS || {});
+  const passed = runs.filter((r) => r.passed).length;
+  const before = runs.reduce((n, r) => n + r.summary.failingBefore, 0);
+  const after = runs.reduce((n, r) => n + r.summary.failingAfter, 0);
+  const stats = document.getElementById("stats");
+  for (const [value, label] of [
+    [`${passed} of ${runs.length}`, "runs ended PASSED"],
+    [String(before), "Level A problem types found"],
+    [String(after), "left after the loop"],
+    ["2", "independent engines check every round"],
+  ]) {
+    const li = el("li", { class: "stat" });
+    li.append(el("strong", {}, value), el("span", {}, label));
+    stats.append(li);
+  }
+
+  const box = document.getElementById("runs");
+  for (const r of runs) {
+    const card = el("article", { class: "run" });
+    const name = r.kind === "demo" ? "Our demo page (planted problems)" : r.target.replace(/^https:\/\/github\.com\//, "").replace(/\.git$/, "");
+    const h3 = el("h3");
+    if (r.kind === "repo") h3.append(el("a", { href: r.target.replace(/\.git$/, "") }, `Real public repo: ${name}`));
+    else h3.textContent = name;
+    card.append(h3);
+    const meta = el("p", { class: "meta" });
+    meta.append(el("span", { class: `badge ${r.passed ? "pass" : "fail"}` }, r.passed ? "PASSED" : "NOT PASSED"));
+    meta.append(document.createTextNode(`  ${r.rounds} round(s), ${(r.durationMs / 1000).toFixed(1)} s, checked by ${r.engines.join(" and ")}, ${new Date(r.startedAt).toUTCString().slice(5, 22)} UTC`));
+    card.append(meta);
+    const ol = el("ol", { class: "timeline" });
+    for (const s of r.timeline) {
+      const li = el("li");
+      li.append(el("p", { class: "step" }, s.step));
+      if (s.fixed) {
+        li.append(el("p", {}, `Fixed (${s.fixesApplied} element repairs):`));
+        li.append(ruleList(s.fixed, "fixed"));
+      }
+      const count = el("p", {}, "");
+      count.append(el("span", { class: s.failing.length ? "count-bad" : "count-good" }, `${s.failing.length} Level A problem type(s) failing`));
+      li.append(count);
+      if (s.failing.length) li.append(ruleList(s.failing));
+      ol.append(li);
+    }
+    card.append(ol);
+    box.append(card);
+  }
+</script>
+</body>
+</html>

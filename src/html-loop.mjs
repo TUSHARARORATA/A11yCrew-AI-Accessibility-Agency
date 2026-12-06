@@ -22,13 +22,15 @@ export async function runHtmlLoop({ html, maxRounds = 3 }) {
     return runCombinedAudit(path);
   };
   // The fixer repairs the file the last audit just checked, and saves a new file for the re-check.
+  // What each round repaired is kept, so the report can show it.
+  const fixes = [];
   const fix = async (copy, results) => {
     const input = join(scratch, `round-${round}.html`);
     const output = join(scratch, `round-${round}-fixed.html`);
-    await applyBrowserFixes({ htmlPath: input, results, outPath: output });
+    fixes.push(await applyBrowserFixes({ htmlPath: input, results, outPath: output }));
     return { html: readFileSync(output, "utf8") };
   };
 
   const out = await runLoop({ page: { html }, audit, fix, maxRounds });
-  return { passed: out.passed, rounds: out.rounds, history: out.history, fixedHtml: out.page.html };
+  return { passed: out.passed, rounds: out.rounds, history: out.history, fixes, originalHtml: html, fixedHtml: out.page.html };
 }

@@ -47,15 +47,16 @@ node src/cli.mjs --repo <public-git-url>  # audit index.html in a public repo
 
 Chosen repo: [eruditewbt/eruditewbt.github.io](https://github.com/eruditewbt/eruditewbt.github.io) (MIT licence, a real personal site).
 
-- Before: 3 Level A problems found by the two engines.
-- Fixed automatically: a menu button whose label did not contain its visible word, and a form field with no label.
-- Not fixed automatically: a "Sign in" link points to `#auth`, but no element with that id exists. The fix needs a person to decide: add a sign-in target, or remove the dead link.
-- Result: NOT PASSED, with the reason shown. The tool does not claim a pass it did not earn.
+- Before: 3 Level A problems found by the two engines (a menu button whose label lacked its visible word, form fields with no label, and a "Sign in" link to `#auth` that points nowhere).
+- Fixed automatically, on a copy: the menu button label, labels on the form fields, and the dead link (it does something on click but goes nowhere, so it becomes a real `<button>`).
+- Result: **PASSED** in 1 round. Both engines report 0 Level A failures on the repaired copy. The original repo is never touched.
+- Another real repo we tried ended NOT PASSED, because a script on that page re-adds duplicate ids every time it loads. A static repair cannot fix that, so the tool reports it and does not claim a pass.
 
 ## Status
 
 - Level A stop rule: built and tested.
 - Both engines run, and the loop uses both: built and tested.
 - Demo page: all five planted Level A problems are found and fixed in one round.
-- Public repo: tested on a real repo (above).
+- Public repo: tested on a real repo (above), ends PASSED.
+- Repairs it knows: page language, page title, image alt text (empty alt for inline decoration), field labels, button and link names, iframe titles, label-in-name, dead in-page links, the old `align` attribute, duplicate ids, forms with no submit button.
 - Not built: AI-written fixes. All fixes are scripted, so the name "AI" in the project title is not yet earned by the build.

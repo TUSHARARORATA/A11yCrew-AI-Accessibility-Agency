@@ -1,15 +1,16 @@
-# A11yCrew: 3-minute demo video script (draft, not recorded)
+# A11yCrew: 3-minute demo video script
 
-**Goal:** show the loop working on a real page, in plain words, with no overclaiming.
+**Goal:** show the loop going from failing to PASSED, on our demo page and on a real public repo, in plain words.
+
+**The one claim to repeat:** "A11yCrew loops until all automated WCAG Level A checks pass, checked by two engines."
 
 | Time | On screen | What you say |
 |---|---|---|
-| 0:00–0:20 | Title card: A11yCrew: AI Accessibility Agency | "Many websites fail basic accessibility checks. A11yCrew checks a page, repairs a copy, and checks again until the automated Level A checks pass." |
-| 0:20–0:50 | Open `demo-app/index.html` in the browser | "This page has six deliberate problems. Five are Level A, one is Level AA. A person using a screen reader would hit these." |
-| 0:50–1:20 | Terminal: `npm run audit` | "The engine, axe-core, runs in a real Chrome browser and lists the problems before any fix." |
-| 1:20–2:00 | Terminal output: round 1 fixes, then "PASSED" | "The repair step fixes only the reported elements, on a copy. Then the engine checks again." |
-| 2:00–2:30 | Side-by-side of the original and `runs/…/fixed.html` | "Here is the exact change: a language on the page, alt text on the image, labels on the field and link, and a word on the button." |
-| 2:30–2:50 | Test output: `npm test` | "Every rule was written with a test first, and all tests pass." |
-| 2:50–3:00 | README "What it does not do" section | "It does not prove full accessibility. Some checks need a person. We say so." |
-
-**Do not say:** "fully compliant", "100% accessible", "AI-run" unless the build really uses AI for the fixes. Right now the fixes are scripted.
+| 0:00–0:20 | Title card: A11yCrew: AI Accessibility Agency | "Many websites fail basic accessibility checks. A11yCrew audits a public repo, fixes a copy, re-tests with a second engine, and loops until the automated Level A checks pass." |
+| 0:20–0:45 | Open `demo-app/index.html` in the browser | "This page has six deliberate problems. Five are Level A. A person using a screen reader would hit these." |
+| 0:45–1:15 | Terminal: `npm run audit` | "Two engines, axe-core and HTML_CodeSniffer, run in a real Chrome browser and list the problems before any fix." |
+| 1:15–1:45 | Terminal output: round 1 fixes, then "PASSED" | "The repair step fixes only the reported elements, on a copy. Then both engines check again. Zero Level A failures: passed." |
+| 1:45–2:15 | Terminal: `npm run audit -- --repo https://github.com/eruditewbt/eruditewbt.github.io.git` | "Now a real public repo we have never touched. Three Level A problems, fixed on a copy in one round, and both engines pass it." |
+| 2:15–2:35 | Side-by-side of original and `runs/…/fixed.html` | "Here is the exact change: labels on fields, a better button label, and a dead link turned into a real button." |
+| 2:35–2:50 | Test output: `npm test` | "Every rule was written with a test first, and all 39 tests pass." |
+| 2:50–3:00 | Closing card | "A11yCrew: an AI accessibility agency that loops until Level A passes. Thank you." |

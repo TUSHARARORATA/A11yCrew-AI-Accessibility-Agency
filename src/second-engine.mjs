@@ -19,9 +19,17 @@ const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const CODE_TO_RULE = [
   [/\.H57\.2$/, "html-has-lang"],
   [/\.H37$/, "image-alt"],
-  [/\.F68$|\.H91\.InputText\.Name$/, "label"],
+  // Every kind of form field that has no name (text, email, password, select, textarea...).
+  [/\.F68$|\.H91\.(Input\w*|Textarea|Select)\.Name$/, "label"],
   [/\.H91\.Button\.Name$/, "button-name"],
   [/\.H91\.A\.NoContent$/, "link-name"],
+  [/\.H25\.1\.NoTitleEl$|\.H25\.1\.EmptyTitle$/, "document-title"],
+  [/\.H64\.1$/, "frame-title"],
+  // These four have no axe twin, so they get their own names (and their own fixes).
+  [/\.H49\.AlignAttr$/, "deprecated-align"],
+  [/\.G1,G123,G124\.NoSuchID$/, "dead-fragment-link"],
+  [/\.H32\.2$/, "form-submit-button"],
+  [/\.F77$/, "duplicate-id"],
 ];
 
 // Turns an HTMLCS code into a rule id. Codes we do not map keep a prefix, so they show up as unfixed.

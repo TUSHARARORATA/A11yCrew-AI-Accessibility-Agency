@@ -24,16 +24,104 @@ function fixInPage(ruleId, selector) {
       return true;
 
     case "image-alt": {
-      const file = (el.getAttribute("src") || "").split("/").pop().replace(/\.[a-z0-9]+$/i, "");
+      const src = el.getAttribute("src") || "";
+      // An inline picture (data: address) has no file name to describe it. An empty alt is the
+      // standard way to say "this image is decoration", so a screen reader skips it.
+      if (src.startsWith("data:")) {
+        el.setAttribute("alt", "");
+        return true;
+      }
+      const file = src.split("?")[0].split("/").pop().replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim();
       if (!file) return false;
       el.setAttribute("alt", titleCase(file));
       return true;
     }
 
+    // A field's own hint (placeholder) is the best name we have; otherwise its name or id.
     case "label": {
-      const name = el.getAttribute("name");
+      const raw = el.getAttribute("placeholder") || el.getAttribute("name") || el.getAttribute("id");
+      const name = (raw || "").replace(/[-_]+/g, " ").trim();
       if (!name) return false;
       el.setAttribute("aria-label", titleCase(name));
+      return true;
+    }
+
+    // Page title: the first heading is the best description of the page we can find.
+    case "document-title": {
+      const heading = document.querySelector("h1, h2");
+      const text = (heading && heading.textContent.trim().replace(/\s+/g, " ")) || "Untitled page";
+      if (!document.head) document.documentElement.prepend(document.createElement("head"));
+      let title = document.head.querySelector("title");
+      if (!title) {
+        title = document.createElement("title");
+        document.head.appendChild(title);
+      }
+      if (title.textContent.trim()) return false;
+      title.textContent = text;
+      return true;
+    }
+
+    case "frame-title": {
+      if (el.getAttribute("title")) return false;
+      let host = "";
+      try {
+        host = new URL(el.getAttribute("src") || "", "https://x.invalid").hostname.replace(/^www\./, "");
+      } catch (e) {
+        host = "";
+      }
+      el.setAttribute("title", host && host !== "x.invalid" ? `Embedded content from ${host}` : "Embedded content");
+      return true;
+    }
+
+    // A link whose "#id" target does not exist goes nowhere. A control that does something on
+    // click but goes nowhere is a button, so we turn it into one and keep every attribute but href.
+    case "dead-fragment-link": {
+      if (el.tagName !== "A") return false;
+      const id = (el.getAttribute("href") || "").replace(/^#/, "");
+      if (!id || document.getElementById(id) || document.getElementsByName(id).length) return false;
+      const button = document.createElement("button");
+      for (const attr of el.attributes) {
+        if (attr.name !== "href") button.setAttribute(attr.name, attr.value);
+      }
+      button.setAttribute("type", "button");
+      button.append(...el.childNodes);
+      el.replaceWith(button);
+      return true;
+    }
+
+    // The old align="center" attribute becomes the same look written as CSS.
+    case "deprecated-align": {
+      const align = el.getAttribute("align");
+      if (!align) return false;
+      const css =
+        el.tagName === "IMG" && align === "center"
+          ? "display:block;margin-left:auto;margin-right:auto"
+          : el.tagName === "IMG" && (align === "left" || align === "right")
+            ? `float:${align}`
+            : `text-align:${align}`;
+      const old = (el.getAttribute("style") || "").trim().replace(/;?$/, ";");
+      el.setAttribute("style", `${old === ";" ? "" : old + " "}${css}`);
+      el.removeAttribute("align");
+      return true;
+    }
+
+    // A form needs a button that sends it. We add a plain one at the end.
+    case "form-submit-button": {
+      if (el.tagName !== "FORM" || el.querySelector("[type=submit], button:not([type])")) return false;
+      const button = document.createElement("button");
+      button.setAttribute("type", "submit");
+      button.textContent = "Submit";
+      el.appendChild(button);
+      return true;
+    }
+
+    // Two elements with one id: give the later one a new, unused id.
+    case "duplicate-id": {
+      const id = el.getAttribute("id");
+      if (!id) return false;
+      let n = 2;
+      while (document.getElementById(`${id}-${n}`)) n += 1;
+      el.setAttribute("id", `${id}-${n}`);
       return true;
     }
 

@@ -1,0 +1,20 @@
+{
+ "intro1": "Introducing [A11yCrew](/ˈæli kɹˈuː/). An AI accessibility agency.",
+ "intro2": "It audits a public repo, fixes a copy, re-tests with a second engine, and loops until automated W C A G Level A checks pass.",
+ "prob1": "In twenty twenty six, WebAIM tested the top one million home pages. Ninety five point nine percent had W C A G failures, with fifty six errors per page.",
+ "prob2": "Missing alt text. Missing form labels. Empty links and empty buttons. A screen reader user hits these every single day.",
+ "prob3": "And five of the six most common failures are Level A problems that a machine can find, and repair.",
+ "sol1": "[A11yCrew](/ˈæli kɹˈuː/) works like a small agency. Two engines audit the page, a fixer repairs a copy, and both engines check again, until nothing at Level A fails.",
+ "live0": "Here is our demo shop page, with five planted Level A problems.",
+ "live1": "We run the loop. Two engines written by different teams, axe core and H T M L Code Sniffer, agree on five failing rules.",
+ "live2": "One round of repairs, on a copy. Both engines check again. Zero Level A failures. Passed.",
+ "exp1": "Here is exactly what changed. A page language, alt text, a label, a button name, and link text. It looks the same, but now a screen reader can use it.",
+ "real1": "But does it work beyond a demo? We ran it on real public repositories that we did not write.",
+ "real2": "A personal site with a dead link and unlabeled fields: passed in one round. A JavaScript heavy site with a sign in widget: passed in one round.",
+ "real3": "The original repositories are never touched. We repair a copy, and link to the source.",
+ "dash1": "Every run is saved as a report, and the live dashboard shows each round. What failed, what was fixed, and what is left.",
+ "prf1": "Every rule was written test first. {tests} tests pass, including the bugs that real sites taught us.",
+ "arch1": "Under the hood, Node, Puppeteer, and a real Chrome browser. Repairs go onto the page's own markup, so scripts never duplicate content.",
+ "lim1": "And we say what it does not prove. Passing means the automated Level A checks pass. A person still reviews the words it adds.",
+ "out1": "[A11yCrew](/ˈæli kɹˈuː/). Audit, fix, re-test, until Level A passes."
+}

@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.023
+Introducing A11yCrew.
+
+2
+00:00:02.023 --> 00:00:03.981
+An AI accessibility agency.
+
+3
+00:00:05.181 --> 00:00:08.014
+It audits a public repo, fixes a copy,
+
+4
+00:00:08.014 --> 00:00:13.158
+re-tests with a second engine, and loops until automated WCAG Level A
+
+5
+00:00:13.158 --> 00:00:14.053
+checks pass.
+
+6
+00:00:15.253 --> 00:00:20.744
+In 2026, WebAIM tested the top one million home pages.
+
+7
+00:00:20.744 --> 00:00:25.726
+95.9% had WCAG failures, with 56 errors per page.
+
+8
+00:00:26.326 --> 00:00:27.424
+Missing alt text.
+
+9
+00:00:27.424 --> 00:00:28.716
+Missing form labels.
+
+10
+00:00:28.716 --> 00:00:30.654
+Empty links and empty buttons.
+
+11
+00:00:30.654 --> 00:00:33.819
+A screen reader user hits these every single day.
+
+12
+00:00:34.419 --> 00:00:38.158
+And five of the six most common failures are Level A problems
+
+13
+00:00:38.158 --> 00:00:40.364
+that a machine can find, and repair.
+
+14
+00:00:41.564 --> 00:00:43.949
+A11yCrew works like a small agency.
+
+15
+00:00:43.949 --> 00:00:47.425
+Two engines audit the page, a fixer repairs a copy,
+
+16
+00:00:47.425 --> 00:00:51.582
+and both engines check again, until nothing at Level A fails.
+
+17
+00:00:52.782 --> 00:00:56.789
+Here is our demo shop page, with five planted Level A problems.
+
+18
+00:00:57.989 --> 00:00:59.103
+We run the loop.
+
+19
+00:00:59.103 --> 00:01:04.048
+Two engines written by different teams, axe-core and HTML Code Sniffer,
+
+20
+00:01:04.048 --> 00:01:05.998
+agree on five failing rules.
+
+21
+00:01:06.598 --> 00:01:08.798
+One round of repairs, on a copy.
+
+22
+00:01:08.798 --> 00:01:10.517
+Both engines check again.
+
+23
+00:01:10.517 --> 00:01:12.030
+Zero Level A failures.
+
+24
+00:01:12.030 --> 00:01:12.511
+Passed.
+
+25
+00:01:13.711 --> 00:01:15.536
+Here is exactly what changed.
+
+26
+00:01:15.536 --> 00:01:17.739
+A page language, alt text, a label,
+
+27
+00:01:17.739 --> 00:01:19.564
+a button name, and link text.
+
+28
+00:01:19.564 --> 00:01:22.963
+It looks the same, but now a screen reader can use it.
+
+29
+00:01:24.163 --> 00:01:27.045
+But does it work beyond a demo? We ran it on real
+
+30
+00:01:27.045 --> 00:01:29.515
+public repositories that we did not write.
+
+31
+00:01:30.715 --> 00:01:34.179
+A personal site with a dead link and unlabeled fields:
+
+32
+00:01:34.179 --> 00:01:35.462
+passed in one round.
+
+33
+00:01:35.462 --> 00:01:38.412
+A JavaScript heavy site with a sign in widget:
+
+34
+00:01:38.412 --> 00:01:39.695
+passed in one round.
+
+35
+00:01:40.295 --> 00:01:42.868
+The original repositories are never touched.
+
+36
+00:01:42.868 --> 00:01:45.265
+We repair a copy, and link to the source.
+
+37
+00:01:46.465 --> 00:01:48.432
+Every run is saved as a report,
+
+38
+00:01:48.432 --> 00:01:50.969
+and the live dashboard shows each round.
+
+39
+00:01:50.969 --> 00:01:53.887
+What failed, what was fixed, and what is left.
+
+40
+00:01:55.087 --> 00:01:57.363
+Every rule was written test first.
+
+41
+00:01:57.363 --> 00:02:01.380
+49 tests pass, including the bugs that real sites taught us.
+
+42
+00:02:02.580 --> 00:02:06.411
+Under the hood, Node, Puppeteer, and a real Chrome browser.
+
+43
+00:02:06.411 --> 00:02:08.879
+Repairs go onto the page's own markup,
+
+44
+00:02:08.879 --> 00:02:11.152
+so scripts never duplicate content.
+
+45
+00:02:12.352 --> 00:02:14.446
+And we say what it does not prove.
+
+46
+00:02:14.446 --> 00:02:17.403
+Passing means the automated Level A checks pass.
+
+47
+00:02:17.403 --> 00:02:19.929
+A person still reviews the words it adds.
+
+48
+00:02:21.129 --> 00:02:21.792
+A11yCrew.
+
+49
+00:02:21.792 --> 00:02:24.887
+Audit, fix, re-test, until Level A passes.

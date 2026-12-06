@@ -12,5 +12,5 @@
 | 1:15–1:45 | Terminal output: round 1 fixes, then "PASSED" | "The repair step fixes only the reported elements, on a copy. Then both engines check again. Zero Level A failures: passed." |
 | 1:45–2:15 | Terminal: `npm run audit -- --repo https://github.com/eruditewbt/eruditewbt.github.io.git` | "Now a real public repo we have never touched. Three Level A problems, fixed on a copy in one round, and both engines pass it." |
 | 2:15–2:35 | Side-by-side of original and `runs/…/fixed.html` | "Here is the exact change: labels on fields, a better button label, and a dead link turned into a real button." |
-| 2:35–2:50 | Test output: `npm test` | "Every rule was written with a test first, and all 39 tests pass." |
+| 2:35–2:50 | Test output: `npm test` | "Every rule was written with a test first, and all 42 tests pass." |
 | 2:50–3:00 | Closing card | "A11yCrew: an AI accessibility agency that loops until Level A passes. Thank you." |

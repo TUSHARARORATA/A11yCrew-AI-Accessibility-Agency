@@ -16,8 +16,12 @@ The original page is never changed. The repaired copy is saved in `runs/`, which
 - It does not prove a page is fully accessible. Some problems need a person (the engine lists these as "needs review" and we do not count them).
 - It only checks automated rules. Level AA problems are reported but do not stop the loop.
 - It does not push changes anywhere.
+- The repair step is rule-based, not AI-written. Text it adds (alt text, labels) comes from file names, placeholders and field names, so a person should review it. Passing the checks means the page now has the required names, not that the names are perfect.
+- If a script on the page re-creates a problem every time the page loads (for example duplicate ids), a static repair cannot fix it, and the tool reports "not passed".
 
 ## Run it
+
+Needs Node.js 20 or newer and Google Chrome (or Chromium). If Chrome is somewhere unusual, set `CHROME_PATH`.
 
 ```bash
 npm install

@@ -6,13 +6,13 @@
 // same shape the axe results use, so the loop treats both engines the same way.
 
 import puppeteer from "puppeteer-core";
+import { findChrome } from "./chrome.mjs";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
 const HTMLCS_SOURCE = readFileSync(require.resolve("html_codesniffer/build/HTMLCS.js"), "utf8");
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 // HTMLCS message codes are long paths such as "WCAG2A.Principle1....H37". Each pattern here
 // maps one code to the same rule id that axe uses, so one fix serves both engines.
@@ -39,7 +39,7 @@ export function ruleIdFor(code) {
 }
 
 export async function runSecondEngine(htmlPath) {
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
+  const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
   try {
     const page = await browser.newPage();
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "load" });

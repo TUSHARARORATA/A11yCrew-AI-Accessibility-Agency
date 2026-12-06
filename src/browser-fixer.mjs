@@ -6,10 +6,10 @@
 // Then we save the repaired page as a new file. The original file is never touched.
 
 import puppeteer from "puppeteer-core";
+import { findChrome } from "./chrome.mjs";
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const LEVEL_A_TAGS = new Set(["wcag2a", "wcag21a", "wcag22a"]);
 
 // Runs INSIDE the page. It must not use anything from Node.js. Returns true if it changed the element.
@@ -162,7 +162,7 @@ export async function applyBrowserFixes({ htmlPath, results, outPath }) {
     for (const node of v.nodes) todo.push({ ruleId: v.id, selector: node.target[0] });
   }
 
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
+  const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
   try {
     const page = await browser.newPage();
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "load" });

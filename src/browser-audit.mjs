@@ -5,19 +5,19 @@
 // reader in src/axe-reader.mjs expects.
 
 import puppeteer from "puppeteer-core";
+import { findChrome } from "./chrome.mjs";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
 const AXE_SOURCE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 // Checks the WCAG 2.0 and 2.1 (and 2.2) rules, Level A and AA. Level A is what the stop rule uses.
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 export async function runBrowserAudit(htmlPath) {
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
+  const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
   try {
     const page = await browser.newPage();
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "load" });

@@ -159,7 +159,7 @@ text(s, 0.9, 3.0, 11, 0.7, "Loops until automated Level A checks pass.", 26, BLU
 links(s, 0.9, 3.9, 11.5, 1.8, [
     ("Live dashboard: ", DASH, "https://" + DASH),
     ("Code: ", REPO, "https://" + REPO),
-    ("Demo video: ", "v1.0 release page (video, captions, deck)", f"https://{REPO}/releases/tag/v1.0"),
+    ("Demo video: ", "youtu.be/F-RV4l1YA2I", "https://youtu.be/F-RV4l1YA2I"),
 ])
 text(s, 0.9, 5.8, 11.5, 1.0, "Thank you.", 18, MUTED)
 

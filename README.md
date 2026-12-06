@@ -7,15 +7,15 @@
 Zyrelyx Global AI Hackathon · two engines (axe-core + HTML_CodeSniffer) · real Chrome · 49 tests
 
 [**Open the live dashboard**](https://tushararorata.github.io/A11yCrew-AI-Accessibility-Agency/) ·
-[**Watch the 2½-min demo**](https://github.com/TUSHARARORATA/A11yCrew-AI-Accessibility-Agency/releases/download/v1.0/a11ycrew-demo.mp4) ·
+[**Watch the 2½-min demo**](https://youtu.be/F-RV4l1YA2I) ·
 [**Pitch deck**](docs/A11yCrew-Pitch.pptx) ·
 [**Run reports (JSON)**](docs/data)
 
-<a href="https://github.com/TUSHARARORATA/A11yCrew-AI-Accessibility-Agency/releases/download/v1.0/a11ycrew-demo.mp4">
+<a href="https://youtu.be/F-RV4l1YA2I">
   <img src="docs/img/video-poster.jpg" alt="Demo video: A11yCrew finds and fixes five Level A problems on a demo page, then passes two real public repos" width="820">
 </a>
 
-<sub>▶ Click the picture to play the demo video (captions included; also in <a href="docs/demo/a11ycrew-demo.mp4"><code>docs/demo/a11ycrew-demo.mp4</code></a>). Every frame is the real dashboard, the real demo page and a real run.</sub>
+<sub>▶ Click the picture to play the demo video (on YouTube with captions; the file is also in <a href="docs/demo/a11ycrew-demo.mp4"><code>docs/demo/a11ycrew-demo.mp4</code></a>). Every frame is the real dashboard, the real demo page and a real run.</sub>
 
 </div>
 

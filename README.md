@@ -1,66 +1,153 @@
+<div align="center">
+
 # A11yCrew: AI Accessibility Agency
 
-A11yCrew checks a web page for accessibility problems, repairs a copy of it, checks again, and repeats until every automated WCAG Level A check passes.
+**Audits a public repo, fixes a copy, re-tests with a second engine, and loops until automated WCAG Level A checks pass.**
 
-## What it does, in plain words
+Zyrelyx Global AI Hackathon · two engines (axe-core + HTML_CodeSniffer) · real Chrome · 49 tests
 
-1. **Check.** It opens the page in a real Chrome browser and runs two accessibility engines on it: `axe-core` and `HTML_CodeSniffer`. They are written by different teams, so each can catch what the other misses.
-2. **Repair.** For each Level A problem either engine reports, it applies one known, safe fix to the element the engine points at, inside the browser, on a scratch copy of the page.
-3. **Check again.** It re-runs the engine on the repaired copy.
-4. **Repeat.** It stops when no Level A rule fails, or at a round limit. At the limit it says "not passed" instead of pretending.
+[**Open the live dashboard**](https://tushararorata.github.io/A11yCrew-AI-Accessibility-Agency/) ·
+[**Watch the 2½-min demo**](https://github.com/TUSHARARORATA/A11yCrew-AI-Accessibility-Agency/releases/download/v1.0/a11ycrew-demo.mp4) ·
+[**Pitch deck**](docs/A11yCrew-Pitch.pptx) ·
+[**Run reports (JSON)**](docs/data)
 
-The original page is never changed. The repaired copy is saved in `runs/`, which git ignores.
+<a href="https://github.com/TUSHARARORATA/A11yCrew-AI-Accessibility-Agency/releases/download/v1.0/a11ycrew-demo.mp4">
+  <img src="docs/img/video-poster.jpg" alt="Demo video: A11yCrew finds and fixes five Level A problems on a demo page, then passes two real public repos" width="820">
+</a>
 
-## What it does not do
+<sub>▶ Click the picture to play the demo video (captions included; also in <a href="docs/demo/a11ycrew-demo.mp4"><code>docs/demo/a11ycrew-demo.mp4</code></a>). Every frame is the real dashboard, the real demo page and a real run.</sub>
 
-- It does not prove a page is fully accessible. Some problems need a person (the engine lists these as "needs review" and we do not count them).
-- It only checks automated rules. Level AA problems are reported but do not stop the loop.
-- It does not push changes anywhere.
-- The repair step is rule-based, not AI-written. Text it adds (alt text, labels) comes from file names, placeholders and field names, so a person should review it. Passing the checks means the page now has the required names, not that the names are perfect.
-- Pages that add elements with JavaScript are handled with care: repairs go onto the page's own markup, never onto what scripts add. For an iframe that only a script creates (a sign-in button, an embed), the copy gets a small script that titles it as it appears. Other script-only problems are reported as "not passed".
+</div>
 
-## Run it
+---
 
-Needs Node.js 20 or newer and Google Chrome (or Chromium). If Chrome is somewhere unusual, set `CHROME_PATH`.
+## Contents
+
+1. [The problem](#1-the-problem)
+2. [What A11yCrew does](#2-what-a11ycrew-does)
+3. [See it](#3-see-it)
+4. [Try it in 60 seconds](#4-try-it-in-60-seconds)
+5. [How it works](#5-how-it-works)
+6. [Results on real repos](#6-results-on-real-repos)
+7. [Project layout](#7-project-layout)
+8. [Honest limits and next steps](#8-honest-limits-and-next-steps)
+
+---
+
+## 1. The problem
+
+| | |
+|---|---|
+| **95.9%** | of the top 1,000,000 home pages had detected WCAG 2 failures in 2026 |
+| **56.1** | errors per home page on average, up 10.1% in a year |
+| **53.1%** | of home pages have images with no alt text |
+| **51.0%** | have form fields with no label |
+| **46.3% / 30.6%** | have empty links / empty buttons |
+
+<sub>Source: [WebAIM Million, 2026 report](https://webaim.org/projects/million/).</sub>
+
+Five of the six most common failures are **Level A** problems: the most basic level, where a screen reader user simply cannot use the control. A machine can find them, and most of them have one known, safe fix. Nobody has time to fix them by hand on every repo.
+
+## 2. What A11yCrew does
+
+A11yCrew works like a small agency with four jobs:
+
+| Step | What happens |
+|---|---|
+| **Audit** | Opens the page in a real Chrome browser and runs **two engines** written by different teams: `axe-core` and `HTML_CodeSniffer`. Each catches what the other misses. |
+| **Fix a copy** | For each Level A problem, applies one known, safe repair to the exact element the engine points at, on a copy. The original repo is never touched. |
+| **Re-test** | Both engines check the repaired copy again. |
+| **Loop** | Repeats until no automated Level A rule fails, or stops at a round limit and says **NOT PASSED** instead of pretending. |
+
+Repairs it knows today: page language, page title, image alt text, form labels, button and link names, iframe titles, label-in-name, dead in-page links, the old `align` attribute, duplicate ids, and forms with no submit button.
+
+Every run is saved as a JSON report, and the [live dashboard](https://tushararorata.github.io/A11yCrew-AI-Accessibility-Agency/) shows each round: what failed, what was fixed, and what is left.
+
+## 3. See it
+
+| Live fix-progress dashboard | The demo page, before and after |
+|---|---|
+| [![Dashboard](docs/img/dashboard.jpg)](https://tushararorata.github.io/A11yCrew-AI-Accessibility-Agency/) | ![Before and after](docs/img/before-after.jpg) |
+| **A real public repo, PASSED in 1 round** | **49 tests passing** |
+| ![Terminal: real repo run](docs/img/terminal-real-repo.jpg) | ![Test results](docs/img/tests.jpg) |
+
+<p align="center"><img src="docs/img/loop.gif" alt="Animation: before fixes 5 Level A problems, round 1 fixes them, both engines report 0, PASSED" width="720"></p>
+
+## 4. Try it in 60 seconds
+
+**No install:** open the [live dashboard](https://tushararorata.github.io/A11yCrew-AI-Accessibility-Agency/) and scroll through the three real runs.
+
+**On your machine** (Node.js 20+ and Google Chrome; set `CHROME_PATH` if Chrome is somewhere unusual):
 
 ```bash
+git clone https://github.com/TUSHARARORATA/A11yCrew-AI-Accessibility-Agency.git
+cd A11yCrew-AI-Accessibility-Agency
 npm install
-npm test                                  # all checks
-npm run audit                             # repair the demo page
-node src/cli.mjs --repo <public-git-url>  # audit index.html in a public repo
+npm run audit                                            # fix the demo page: 5 problems -> 0, PASSED
+npm run audit -- --repo https://github.com/eruditewbt/eruditewbt.github.io.git   # a real public repo
+npm test                                                 # 49 tests
 ```
 
-## Layout
+Each run prints every round and saves `runs/<time>/fixed.html` and `runs/<time>/report.json`.
+
+## 5. How it works
+
+```mermaid
+flowchart LR
+  repo[Public repo or page] --> open[Open in real Chrome]
+  open --> axe[axe-core]
+  open --> htmlcs[HTML_CodeSniffer]
+  axe --> merge[Merge Level A findings]
+  htmlcs --> merge
+  merge -->|failures| fix[Repair a copy]
+  fix --> open
+  merge -->|zero failures| pass[PASSED + report.json]
+  merge -->|round limit| fail[NOT PASSED + what is left]
+  pass --> dash[Live dashboard]
+```
+
+- **Built test-first.** Every repair rule has a test that was written before the code. Real sites taught us bugs (pages that add elements with scripts, both engines reporting the same element), and each one now has a test.
+- **Repairs go onto the page's own markup.** The fixer reads the live page, then applies repairs to a copy loaded without scripts, so scripts never duplicate content. For an iframe that only a script creates (like a sign-in widget), the copy gets a tiny script that titles it as it appears.
+- **Each element is repaired once,** even when both engines report it.
+- **Built with:** Node.js, Puppeteer, Chrome, axe-core 4.14, HTML_CodeSniffer, Kokoro (offline voice for the demo video).
+
+## 6. Results on real repos
+
+| Run | Level A problems before | Repairs | After | Rounds |
+|---|---|---|---|---|
+| Demo page (5 planted problems) | 5 | 5 | **0, PASSED** | 1 |
+| [eruditewbt/eruditewbt.github.io](https://github.com/eruditewbt/eruditewbt.github.io) | 3 (dead link, unlabeled fields, label-in-name) | 3 | **0, PASSED** | 1 |
+| [lovnishverma/lovnishverma.github.io](https://github.com/lovnishverma/lovnishverma.github.io) | 3 (untitled iframe, unlabeled fields, empty link) | 8 | **0, PASSED** | 1 |
+
+"Problems" are distinct failing rules; one rule can cover several elements, so repairs can be higher. The original repos were never changed: we work on a copy and link to the source. The full round-by-round reports are in [`docs/data`](docs/data). The dashboard itself passes A11yCrew's own check with 0 Level A findings.
+
+## 7. Project layout
 
 | Path | What it is |
 |---|---|
-| `src/axe-reader.mjs` | Reads the engine's output and counts pass and fail per rule |
-| `src/score.mjs` | Turns the counts into a 0–100 score |
+| `src/cli.mjs` | Command line: `npm run audit`, `--repo <url>`, `--export <name>` |
 | `src/browser-audit.mjs` | Runs axe-core in headless Chrome |
-| `src/second-engine.mjs` | Runs HTML_CodeSniffer (the second engine) and translates its errors |
-| `src/combined-audit.mjs` | Merges both engines' findings into one list |
-| `src/browser-fixer.mjs` | Scripted repairs, applied to the exact element the engine reports |
-| `src/loop.mjs` | Check, repair, re-check, repeat |
-| `src/html-loop.mjs` | Wires the loop to one HTML page |
-| `src/repo-audit.mjs` | Clones a public repo and runs the loop on one file |
-| `runs/` | Repaired copies (ignored by git) |
-| `demo-app/` | A page with six deliberate problems (five Level A, one Level AA) and an answer key |
-| `tests/` | Tests written before the code they check |
+| `src/second-engine.mjs` | Runs HTML_CodeSniffer and maps its errors to rules |
+| `src/combined-audit.mjs` | Merges both engines' Level A findings |
+| `src/browser-fixer.mjs` | Scripted repairs, applied to the exact element reported |
+| `src/loop.mjs`, `src/html-loop.mjs` | Audit, repair, re-test, repeat |
+| `src/repo-audit.mjs` | Clones a public repo and runs the loop |
+| `src/report.mjs` | Turns a run into the JSON report the dashboard reads |
+| `docs/` | Live dashboard (GitHub Pages), run data, images, deck, demo video |
+| `scripts/make-media.mjs`, `scripts/make-deck.py` | Rebuild the screenshots, GIF, thumbnail and deck from the real runs |
+| `scripts/video/` | Rebuild the demo video: Kokoro voice, frame-by-frame recording, captions |
+| `demo-app/` | A demo page with planted problems and an answer key |
+| `tests/` | 49 tests, written before the code they check |
 
-## Real public repo tested
+## 8. Honest limits and next steps
 
-Chosen repo: [eruditewbt/eruditewbt.github.io](https://github.com/eruditewbt/eruditewbt.github.io) (MIT licence, a real personal site).
+- **PASSED means the automated Level A checks pass.** It does not prove a page is fully accessible. Some problems need a person, and Level AA problems (like contrast) are reported but do not stop the loop.
+- **Repairs are rule-based today, not AI-written.** Text it adds (alt text, labels) comes from file names, placeholders and field names, so a person should review it.
+- **It never pushes to the audited repo.** It saves a repaired copy and a report.
+- **One page per run** (the repo's `index.html` by default).
 
-- Before: 3 Level A problems found by the two engines (a menu button whose label lacked its visible word, form fields with no label, and a "Sign in" link to `#auth` that points nowhere).
-- Fixed automatically, on a copy: the menu button label, labels on the form fields, and the dead link (it does something on click but goes nowhere, so it becomes a real `<button>`).
-- Result: **PASSED** in 1 round. Both engines report 0 Level A failures on the repaired copy. The original repo is never touched.
-- A second real repo, [lovnishverma/lovnishverma.github.io](https://github.com/lovnishverma/lovnishverma.github.io), also ends **PASSED** in 1 round (an iframe with no title, form fields with no label, and a link with no text). It uses scripts, which first exposed a bug in our own repair step; the fix is covered by tests.
+Next: AI-written alt text and labels (reviewed by a person), opening a pull request on the audited repo with the fixes, Level AA rules, and multi-page crawling.
 
-## Status
+---
 
-- Level A stop rule: built and tested.
-- Both engines run, and the loop uses both: built and tested.
-- Demo page: all five planted Level A problems are found and fixed in one round.
-- Public repo: tested on a real repo (above), ends PASSED.
-- Repairs it knows: page language, page title, image alt text (empty alt for inline decoration), field labels, button and link names, iframe titles, label-in-name, dead in-page links, the old `align` attribute, duplicate ids, forms with no submit button.
-- Not built: AI-written fixes. All fixes are scripted, so the name "AI" in the project title is not yet earned by the build.
+<sub>MIT licence · built by Tushar Arora for the Zyrelyx Global AI Hackathon</sub>

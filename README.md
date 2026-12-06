@@ -110,7 +110,7 @@ flowchart LR
 - **Built test-first.** Every repair rule has a test that was written before the code. Real sites taught us bugs (pages that add elements with scripts, both engines reporting the same element), and each one now has a test.
 - **Repairs go onto the page's own markup.** The fixer reads the live page, then applies repairs to a copy loaded without scripts, so scripts never duplicate content. For an iframe that only a script creates (like a sign-in widget), the copy gets a tiny script that titles it as it appears.
 - **Each element is repaired once,** even when both engines report it.
-- **Built with:** Node.js, Puppeteer, Chrome, axe-core 4.14, HTML_CodeSniffer, Kokoro (offline voice for the demo video).
+- **Built with:** Node.js, Puppeteer, Chrome, axe-core 4.14, HTML_CodeSniffer.
 
 ## 6. Results on real repos
 
@@ -136,7 +136,6 @@ flowchart LR
 | `src/report.mjs` | Turns a run into the JSON report the dashboard reads |
 | `docs/` | Live dashboard (GitHub Pages), run data, images, deck, demo video |
 | `scripts/make-media.mjs`, `scripts/make-deck.py` | Rebuild the screenshots, GIF, thumbnail and deck from the real runs |
-| `scripts/video/` | Rebuild the demo video: Kokoro voice, frame-by-frame recording, captions |
 | `demo-app/` | A demo page with planted problems and an answer key |
 | `tests/` | 49 tests, written before the code they check |
 
@@ -159,8 +158,6 @@ A11yCrew's own code (the loop, the fixer, the engine merge, the reports, the das
 | [HTML_CodeSniffer](https://github.com/squizlabs/HTML_CodeSniffer) (Squiz Labs) | 2.5.1 | BSD-3-Clause | Second accessibility engine |
 | [puppeteer-core](https://github.com/puppeteer/puppeteer) (Google) | 23.11.1 | Apache-2.0 | Driving headless Chrome |
 | Google Chrome | system install | Google terms | The real browser pages are checked in |
-| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (hexgrad), voice `af_heart` | kokoro 0.9.4 | Apache-2.0 | Offline narration for the demo video |
-| [FFmpeg](https://ffmpeg.org/) | 9.0.1 | LGPL/GPL | Building the demo video |
 | [python-pptx](https://github.com/scanny/python-pptx) | 1.0.2 | MIT | Building the pitch deck |
 
 - **Audited repos:** [eruditewbt/eruditewbt.github.io](https://github.com/eruditewbt/eruditewbt.github.io) and [lovnishverma/lovnishverma.github.io](https://github.com/lovnishverma/lovnishverma.github.io), used as public test targets. They were never changed; we link to them instead of copying them.

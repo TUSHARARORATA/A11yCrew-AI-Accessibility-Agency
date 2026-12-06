@@ -12,6 +12,8 @@ email-to-zyrelyx-eligibility.md
 devpost-draft.md
 devpost-final.md
 
-# Video build files (not part of the public project)
+# Video tools and build files (kept private)
 video-build/
+scripts/video/
+/video-script.md
 /A11yCrew-demo.mp4

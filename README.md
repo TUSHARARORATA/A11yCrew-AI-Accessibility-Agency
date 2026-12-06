@@ -31,6 +31,7 @@ Zyrelyx Global AI Hackathon · two engines (axe-core + HTML_CodeSniffer) · real
 6. [Results on real repos](#6-results-on-real-repos)
 7. [Project layout](#7-project-layout)
 8. [Honest limits and next steps](#8-honest-limits-and-next-steps)
+9. [Credits and third-party components](#9-credits-and-third-party-components)
 
 ---
 
@@ -147,6 +148,24 @@ flowchart LR
 - **One page per run** (the repo's `index.html` by default).
 
 Next: AI-written alt text and labels (reviewed by a person), opening a pull request on the audited repo with the fixes, Level AA rules, and multi-page crawling.
+
+## 9. Credits and third-party components
+
+A11yCrew's own code (the loop, the fixer, the engine merge, the reports, the dashboard, the tests) was written for this hackathon. It builds on these open-source projects:
+
+| Component | Version | Licence | Used for |
+|---|---|---|---|
+| [axe-core](https://github.com/dequelabs/axe-core) (Deque) | 4.14.1 | MPL-2.0 | First accessibility engine |
+| [HTML_CodeSniffer](https://github.com/squizlabs/HTML_CodeSniffer) (Squiz Labs) | 2.5.1 | BSD-3-Clause | Second accessibility engine |
+| [puppeteer-core](https://github.com/puppeteer/puppeteer) (Google) | 23.11.1 | Apache-2.0 | Driving headless Chrome |
+| Google Chrome | system install | Google terms | The real browser pages are checked in |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (hexgrad), voice `af_heart` | kokoro 0.9.4 | Apache-2.0 | Offline narration for the demo video |
+| [FFmpeg](https://ffmpeg.org/) | 9.0.1 | LGPL/GPL | Building the demo video |
+| [python-pptx](https://github.com/scanny/python-pptx) | 1.0.2 | MIT | Building the pitch deck |
+
+- **Audited repos:** [eruditewbt/eruditewbt.github.io](https://github.com/eruditewbt/eruditewbt.github.io) and [lovnishverma/lovnishverma.github.io](https://github.com/lovnishverma/lovnishverma.github.io), used as public test targets. They were never changed; we link to them instead of copying them.
+- **Problem figures:** [WebAIM Million, 2026 report](https://webaim.org/projects/million/).
+- **AI assistance:** code, tests and documents were written with help from Cursor, an AI coding assistant.
 
 ---
 

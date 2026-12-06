@@ -1,0 +1,11 @@
+{
+  "description": "Every deliberate problem in index.html. 'fragment' is the exact text that causes it. Level A problems must be fixed by the loop. The Level AA problem is shown but does not block the stop rule.",
+  "planted": [
+    { "id": "html-has-lang", "level": "A", "fragment": "<html>", "problem": "The page does not say what language it is in." },
+    { "id": "image-alt", "level": "A", "fragment": "<img src=\"logo.png\">", "problem": "Image has no alt text." },
+    { "id": "label", "level": "A", "fragment": "<input type=\"text\" name=\"email\">", "problem": "Input has no label." },
+    { "id": "button-name", "level": "A", "fragment": "<button></button>", "problem": "Button has no name." },
+    { "id": "link-name", "level": "A", "fragment": "<a href=\"/cart\"></a>", "problem": "Link has no text." },
+    { "id": "color-contrast", "level": "AA", "fragment": "<p style=\"color:#999;background:#fff\">", "problem": "Text is too light to read easily." }
+  ]
+}

@@ -1,0 +1,13 @@
+.env
+.env.*
+node_modules/
+*.key
+runs/
+workspaces/
+.DS_Store
+
+# Private working notes, not part of the public project
+HANDOFF.md
+email-to-zyrelyx-eligibility.md
+devpost-draft.md
+devpost-final.md

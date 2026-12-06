@@ -7,6 +7,7 @@
 
 import puppeteer from "puppeteer-core";
 import { findChrome } from "./chrome.mjs";
+import { openSettled } from "./settle.mjs";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
@@ -42,7 +43,7 @@ export async function runSecondEngine(htmlPath) {
   const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
   try {
     const page = await browser.newPage();
-    await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "load" });
+    await openSettled(page, pathToFileURL(htmlPath).href);
     await page.evaluate(HTMLCS_SOURCE);
     // Everything inside this function runs in the page, so the CSS-path helper lives inside it.
     const messages = await page.evaluate(

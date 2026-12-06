@@ -7,6 +7,7 @@
 
 import puppeteer from "puppeteer-core";
 import { findChrome } from "./chrome.mjs";
+import { openSettled } from "./settle.mjs";
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -151,6 +152,17 @@ function fixInPage(ruleId, selector) {
   }
 }
 
+// Runs inside the repaired copy when it loads. Gives every iframe without a title a plain one.
+const RUNTIME_FRAME_PATCH = `(function () {
+  function name() {
+    document.querySelectorAll("iframe:not([title])").forEach(function (f) {
+      f.setAttribute("title", "Embedded content");
+    });
+  }
+  name();
+  new MutationObserver(name).observe(document.documentElement, { childList: true, subtree: true });
+})();`;
+
 const isLevelA = (tags) => Array.isArray(tags) && tags.some((t) => LEVEL_A_TAGS.has(t));
 
 // Applies one repair per reported element and saves the repaired page to outPath.
@@ -164,20 +176,58 @@ export async function applyBrowserFixes({ htmlPath, results, outPath }) {
 
   const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
   try {
-    const page = await browser.newPage();
-    await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "load" });
+    const url = pathToFileURL(htmlPath).href;
+
+    // Step 1: open the page with its scripts ON, the way a visitor sees it, and note what kind of
+    // element each report points at. Scripts may add elements, so the reports can include those.
+    const live = await browser.newPage();
+    await openSettled(live, url);
+    const liveTags = [];
+    for (const item of todo) {
+      liveTags.push(await live.evaluate((sel) => document.querySelector(sel)?.tagName ?? null, item.selector));
+    }
+
+    // Step 2: repair a copy of the page's OWN markup (scripts OFF). If we saved the page after its
+    // scripts ran, the copy would hold what the scripts added, and the scripts would add it again
+    // when the copy loads (this created duplicate ids on a real repo).
+    const copy = await browser.newPage();
+    await copy.setJavaScriptEnabled(false);
+    await copy.goto(url, { waitUntil: "load" });
 
     let applied = 0;
+    let lateFrame = false; // true if any reported iframe is one that only a script creates
     const fixedRules = new Set();
-    for (const item of todo) {
-      const changed = await page.evaluate(fixInPage, item.ruleId, item.selector);
+    for (const [i, item] of todo.entries()) {
+      // Safety check: only touch the element if it is the same kind of element in the original
+      // markup. Elements that only a script creates cannot be repaired here, and are reported as unfixed.
+      const sameKind = await copy.evaluate((sel, tag) => document.querySelector(sel)?.tagName === tag, item.selector, liveTags[i]);
+      if (!sameKind) {
+        if (item.ruleId === "frame-title") lateFrame = true;
+        continue;
+      }
+      const changed = await copy.evaluate(fixInPage, item.ruleId, item.selector);
       if (changed) {
         applied += 1;
         fixedRules.add(item.ruleId);
       }
     }
 
-    const html = await page.evaluate(() => "<!doctype html>\n" + document.documentElement.outerHTML);
+    // An iframe that only a script creates (a sign-in button, a map) is not in the markup, so we
+    // cannot edit it. Instead the copy gets a tiny script that gives every untitled iframe a title
+    // the moment it appears.
+    if (lateFrame) {
+      await copy.evaluate((source) => {
+        if (document.getElementById("a11ycrew-runtime-patch")) return;
+        const script = document.createElement("script");
+        script.id = "a11ycrew-runtime-patch";
+        script.textContent = source;
+        document.body.appendChild(script);
+      }, RUNTIME_FRAME_PATCH);
+      fixedRules.add("frame-title");
+      applied += 1;
+    }
+
+    const html = await copy.evaluate(() => "<!doctype html>\n" + document.documentElement.outerHTML);
     writeFileSync(outPath, html);
 
     const unfixed = [...new Set(todo.map((t) => t.ruleId))].filter((id) => !fixedRules.has(id));

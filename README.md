@@ -17,7 +17,7 @@ The original page is never changed. The repaired copy is saved in `runs/`, which
 - It only checks automated rules. Level AA problems are reported but do not stop the loop.
 - It does not push changes anywhere.
 - The repair step is rule-based, not AI-written. Text it adds (alt text, labels) comes from file names, placeholders and field names, so a person should review it. Passing the checks means the page now has the required names, not that the names are perfect.
-- If a script on the page re-creates a problem every time the page loads (for example duplicate ids), a static repair cannot fix it, and the tool reports "not passed".
+- Pages that add elements with JavaScript are handled with care: repairs go onto the page's own markup, never onto what scripts add. For an iframe that only a script creates (a sign-in button, an embed), the copy gets a small script that titles it as it appears. Other script-only problems are reported as "not passed".
 
 ## Run it
 
@@ -54,7 +54,7 @@ Chosen repo: [eruditewbt/eruditewbt.github.io](https://github.com/eruditewbt/eru
 - Before: 3 Level A problems found by the two engines (a menu button whose label lacked its visible word, form fields with no label, and a "Sign in" link to `#auth` that points nowhere).
 - Fixed automatically, on a copy: the menu button label, labels on the form fields, and the dead link (it does something on click but goes nowhere, so it becomes a real `<button>`).
 - Result: **PASSED** in 1 round. Both engines report 0 Level A failures on the repaired copy. The original repo is never touched.
-- Another real repo we tried ended NOT PASSED, because a script on that page re-adds duplicate ids every time it loads. A static repair cannot fix that, so the tool reports it and does not claim a pass.
+- A second real repo, [lovnishverma/lovnishverma.github.io](https://github.com/lovnishverma/lovnishverma.github.io), also ends **PASSED** in 1 round (an iframe with no title, form fields with no label, and a link with no text). It uses scripts, which first exposed a bug in our own repair step; the fix is covered by tests.
 
 ## Status
 

@@ -6,6 +6,7 @@
 
 import puppeteer from "puppeteer-core";
 import { findChrome } from "./chrome.mjs";
+import { openSettled } from "./settle.mjs";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
@@ -20,7 +21,7 @@ export async function runBrowserAudit(htmlPath) {
   const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true });
   try {
     const page = await browser.newPage();
-    await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "load" });
+    await openSettled(page, pathToFileURL(htmlPath).href);
     await page.evaluate(AXE_SOURCE);
     const results = await page.evaluate(async (tags) => {
       const r = await window.axe.run(document, { runOnly: { type: "tag", values: tags } });

@@ -161,7 +161,7 @@ links(s, 0.9, 3.9, 11.5, 1.8, [
     ("Code: ", REPO, "https://" + REPO),
     ("Demo video: ", "v1.0 release page (video, captions, deck)", f"https://{REPO}/releases/tag/v1.0"),
 ])
-text(s, 0.9, 5.8, 11.5, 1.0, "Open source under the MIT licence: anyone may use and change it, keeping the credit.\nThank you.", 18, MUTED)
+text(s, 0.9, 5.8, 11.5, 1.0, "Thank you.", 18, MUTED)
 
 theme = prs.slide_master.part.part_related_by(RT.THEME)
 theme._blob = re.sub(rb"(<a:(?:hlink|folHlink)>\s*<a:srgbClr val=\")[0-9A-Fa-f]{6}", rb"\g<1>7DD3FC", theme.blob)

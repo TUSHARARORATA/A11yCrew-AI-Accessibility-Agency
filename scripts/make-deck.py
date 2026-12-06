@@ -13,6 +13,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,6 +57,22 @@ def text(s, x, y, w, h, value, size=20, color=WHITE, bold=False, align=PP_ALIGN.
         run.font.size, run.font.bold, run.font.name = Pt(size), bold, FONT
         run.font.color.rgb = color
     return box
+
+
+def links(s, x, y, w, h, rows, size=20):
+    """One line per (label, shown text, address); the shown text is a real clickable link."""
+    frame = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h)).text_frame
+    frame.word_wrap = True
+    for i, (label, shown, address) in enumerate(rows):
+        p = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
+        for part, url in ((label, None), (shown, address)):
+            run = p.add_run()
+            run.text = part
+            run.font.size, run.font.name = Pt(size), FONT
+            run.font.color.rgb = BLUE if url else MUTED
+            if url:
+                run.hyperlink.address = url
+                run.font.underline = True
 
 
 def card(s, x, y, w, h, title, body, title_color=BLUE):
@@ -139,7 +156,14 @@ card(s, 6.8, 1.6, 5.9, 4.6, "Next", "AI-written repairs for alt text and labels,
 s = slide()
 text(s, 0.9, 1.8, 11, 1.2, "A11yCrew", 64, WHITE, True)
 text(s, 0.9, 3.0, 11, 0.7, "Loops until automated Level A checks pass.", 26, BLUE)
-text(s, 0.9, 4.2, 11.5, 2.0, f"Live dashboard: {DASH}\nCode: {REPO}\nMIT licence. Thank you.", 20, MUTED)
+links(s, 0.9, 3.9, 11.5, 1.8, [
+    ("Live dashboard: ", DASH, "https://" + DASH),
+    ("Code: ", REPO, "https://" + REPO),
+    ("Demo video: ", "v1.0 release page (video, captions, deck)", f"https://{REPO}/releases/tag/v1.0"),
+])
+text(s, 0.9, 5.8, 11.5, 1.0, "Open source under the MIT licence: anyone may use and change it, keeping the credit.\nThank you.", 18, MUTED)
 
+theme = prs.slide_master.part.part_related_by(RT.THEME)
+theme._blob = re.sub(rb"(<a:(?:hlink|folHlink)>\s*<a:srgbClr val=\")[0-9A-Fa-f]{6}", rb"\g<1>7DD3FC", theme.blob)
 prs.save(OUT)
 print(f"Deck written: {OUT.relative_to(ROOT)} ({len(prs.slides)} slides)")
